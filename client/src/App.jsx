@@ -4,7 +4,13 @@ import ArticleForm from './ArticleForm.jsx';
 import BomView from './BomView.jsx';
 import BulkUpload from './BulkUpload.jsx';
 
-const FILTERS = { gender: 'Gender', inv: 'Inv', brand: 'Brand', soleColor: 'Sole colour' };
+const FILTERS = { gender: 'Gender', brand: 'Brand', soleColor: 'Sole colour' };
+
+// Same spelling for "GENTS" and "Gents"; gender falls back to the article code
+function valueOf(a, key) {
+  const v = a[key] || (key === 'gender' && a.code.match(/GENTS|LADIES|KIDS|BOYS|GIRLS/)?.[0]) || '';
+  return v.trim().toUpperCase();
+}
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -26,7 +32,7 @@ export default function App() {
 
   const term = search.trim().toLowerCase();
   const shown = items.filter(a => a.code.toLowerCase().includes(term) &&
-    Object.entries(filters).every(([k, v]) => !v || a[k] === v));
+    Object.entries(filters).every(([k, v]) => !v || valueOf(a, k) === v));
 
   return <>
     <header>
@@ -41,9 +47,10 @@ export default function App() {
           <label key={key}>{label}
             <select value={filters[key] || ''} onChange={e => setFilters({ ...filters, [key]: e.target.value })}>
               <option value="">All</option>
-              {[...new Set(items.map(a => a[key]).filter(Boolean))].sort().map(v => <option key={v}>{v}</option>)}
+              {[...new Set(items.map(a => valueOf(a, key)).filter(Boolean))].sort().map(v => <option key={v}>{v}</option>)}
             </select>
           </label>)}
+        <button onClick={() => { setSearch(''); setFilters({}); }}>Clear</button>
       </nav>
     </header>
 

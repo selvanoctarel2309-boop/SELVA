@@ -29,3 +29,23 @@ table { width: 100%; border-collapse: collapse; }
 th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
 .error { color: #b00010; }
 @media (max-width: 600px) { nav { justify-content: flex-start; } }
+
+/* Keep typed and selected text dark inside the red header */
+header input, header select, header option { color: #212529; background: #fff; }
+header select { min-width: 90px; }
+.bom-view th, .bom-view td { border: 1px solid #999; padding: 6px 8px; font-size: .9rem; }
+.bom-view thead th { background: #f1f1f1; }
+.section td { font-weight: 700; background: #fde8ea; }
+.bar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bar h2 { margin: 0 auto 0 0; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 16px; margin-bottom: 12px; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body:has(.bom-view) > #root > header, body:has(.bom-view) > #root > main, .bar button { display: none; }
+  .bom-view { position: static; display: block; background: none; padding: 0; }
+  .bom-view .panel { width: 100%; max-height: none; overflow: visible; padding: 0; }
+  .bom-view .scroll { overflow: visible; }
+  .bom-view th, .bom-view td { font-size: 9pt; padding: 3px 5px; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
