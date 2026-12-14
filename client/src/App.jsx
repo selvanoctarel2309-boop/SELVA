@@ -30,7 +30,7 @@ export default function App() {
 
   return <>
     <header>
-      <h1>ARTICLE APP-EVA</h1>
+      <h1>BOM APP-EVA</h1>
       <nav>
         <button onClick={load}>Refresh</button>
         <button onClick={() => setEditing({})}>Add article</button>
