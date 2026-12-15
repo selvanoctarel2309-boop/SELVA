@@ -49,3 +49,16 @@ header select { min-width: 90px; }
   .bom-view th, .bom-view td { font-size: 9pt; padding: 3px 5px; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+.ok { color: #1a7f37; font-weight: 700; } .low { color: #b00010; font-weight: 700; }
+.overlay.top { z-index: 3; } .dialog { width: min(420px, 100%); } .dialog label { margin-bottom: 10px; }
+.panel.wide { width: min(1400px, 100%); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.stats div { border: 1px solid #ccc; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; }
+.stats span { font-size: .8rem; color: #555; } .stats b { font-size: 1.15rem; }
+.plan { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
+.plan input { width: 110px; }
+.check { flex-direction: row; gap: 8px; margin: 12px 0; align-items: flex-start; }
+.log { padding-left: 18px; margin: 0; font-size: .85rem; }
+td.n { text-align: right; } tr.short td { background: #fff1f1; } tr.limit td { background: #fff8db; }
+@media print { .noprint { display: none !important; } }

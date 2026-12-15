@@ -11,6 +11,6 @@ export default mongoose.model('Article', new mongoose.Schema({
   unit: text, status: text, price: num,
   gender: text, inv: text, brand: text, soleColor: text,
   image: text,
-  materialCode: text, description: text, grid: text, plant: text, approvalDate: text,
+  phase: text, pairsPerCase: num, planCases: num, materialCode: text, description: text, grid: text, plant: text, approvalDate: text,
   bom: [bomLine],
 }, { timestamps: true }));
